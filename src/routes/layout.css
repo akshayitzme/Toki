@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+:root {
+	--bg: #f9f7f2;
+	--surface: #fffcf7;
+	--text: #3a342c;
+	--text-muted: #7a7268;
+	--clay: #6b5e52;
+	--matcha: #7d9b76;
+	--sakura: #d4a5a5;
+	--indigo: #6b7a9a;
+	--font-ui: 'Figtree', system-ui, sans-serif;
+	--font-display: 'Noto Serif', 'Times New Roman', serif;
+	--ease-water: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--shadow-paper:
+		0 1px 2px color-mix(in srgb, var(--clay) 6%, transparent),
+		0 8px 24px color-mix(in srgb, var(--clay) 8%, transparent);
+	--shadow-soft: 0 4px 14px color-mix(in srgb, var(--clay) 10%, transparent);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	font-family: var(--font-ui);
+	color: var(--text);
+	background:
+		radial-gradient(ellipse 80% 50% at 10% -10%, color-mix(in srgb, var(--matcha) 12%, transparent), transparent),
+		radial-gradient(ellipse 60% 40% at 100% 0%, color-mix(in srgb, var(--sakura) 14%, transparent), transparent),
+		radial-gradient(ellipse 50% 30% at 50% 100%, color-mix(in srgb, var(--indigo) 8%, transparent), transparent),
+		var(--bg);
+	background-attachment: fixed;
+	-webkit-font-smoothing: antialiased;
+}
+
+#toki-app {
+	width: min(1080px, calc(100% - 2rem));
+	margin: 0 auto;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	padding-bottom: 1.75rem;
+}
+
+#toki-app > main {
+	flex: 1;
+}
+
+h1,
+h2,
+.h-display {
+	font-family: var(--font-display);
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+.page-title {
+	margin: 0 0 0.35rem;
+	font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.page-sub {
+	margin: 0 0 1.5rem;
+	color: var(--text-muted);
+	font-size: 0.95rem;
+	max-width: 36rem;
+	line-height: 1.5;
+}
+
+.surface-panel {
+	background: var(--surface);
+	border-radius: 1.5rem;
+	padding: 1.25rem 1.35rem;
+	box-shadow: var(--shadow-paper);
+}
+
+.btn-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+}
+
+.btn {
+	font-family: var(--font-ui);
+	font-size: 0.9rem;
+	border: none;
+	border-radius: 999px;
+	padding: 0.6rem 1.15rem;
+	cursor: pointer;
+	background: color-mix(in srgb, var(--indigo) 14%, transparent);
+	color: var(--text);
+	transition:
+		background 0.4s var(--ease-water),
+		transform 0.4s var(--ease-water);
+}
+
+.btn:hover {
+	background: color-mix(in srgb, var(--indigo) 24%, transparent);
+}
+
+.btn:active {
+	transform: scale(0.98);
+}
+
+.btn.matcha {
+	background: color-mix(in srgb, var(--matcha) 32%, transparent);
+}
+
+.btn.sakura {
+	background: color-mix(in srgb, var(--sakura) 35%, transparent);
+}
+
+.btn.ghost {
+	background: transparent;
+	color: var(--text-muted);
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	font-size: 0.88rem;
+	color: var(--text-muted);
+}
+
+.field input,
+.field select {
+	border: 1px solid color-mix(in srgb, var(--clay) 16%, transparent);
+	background: color-mix(in srgb, var(--bg) 70%, white);
+	border-radius: 0.9rem;
+	padding: 0.65rem 0.85rem;
+	color: var(--text);
+	outline: none;
+	transition: border-color 0.35s var(--ease-water);
+}
+
+.field input:focus,
+.field select:focus {
+	border-color: color-mix(in srgb, var(--indigo) 45%, transparent);
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	gap: 0.85rem;
+	margin-bottom: 1rem;
+}
