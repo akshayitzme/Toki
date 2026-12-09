@@ -1,6 +1,8 @@
 # Toki (時)
+<img width="2048" height="768" alt="Zen Toki Mountain Landscape" src="https://github.com/user-attachments/assets/55ec34d6-febd-438b-8514-2847d7de36e3" />
 
-A calm personal time tracker. You capture a task, place it on the day, and focus on one thing at a time. Everything stays in the browser: tasks, logs, the schedule, and the running timer. There is no account and no server.
+
+A calm personal time tracker. You capture a task, place it on the day, and focus on one thing at a time. Everything stays in the browser: tasks, logs, the schedule, and the running timer. **There is no account and no server**.
 
 Toki is a static single-page app. After it loads, your data lives in IndexedDB on this device.
 
